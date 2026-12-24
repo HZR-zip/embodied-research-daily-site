@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身智能研究日报｜2026-12-24 · 具身研究日报</title><meta name="description" content="关注运动控制、强化学习与双臂机器人操作，每日精选论文、开源项目和研究解读。">
+<link rel="canonical" href="https://hzr-zip.github.io/embodied-research-daily-site/posts/2026-12-24.html"><link rel="stylesheet" href="../style.css"><link rel="alternate" type="application/rss+xml" title="具身研究日报" href="../feed.xml"><script src="../app.js" defer></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true">↗</span>具身研究日报</a><nav aria-label="主导航"><a href="../index.html#archive">历史日报</a><a href="../feed.xml">RSS</a><a href="https://github.com/HZR-zip/embodied-research-daily-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header>
+<main class="reading-layout"><aside class="toc"><a class="back" href="../index.html">← 返回日报首页</a><strong>本期导读</strong><a href="#section-1">今日最值得看</a><a href="#section-2">近期补充</a><a href="#section-8">阅读建议与检索缺口</a></aside><article class="article"><div class="eyebrow">RESEARCH BRIEF / 2026-12-24</div><div class="reading-tools"><span>运控 · 强化学习 · 双臂操作</span><a href="../reports/2026-12-24.md" download>下载 Markdown ↓</a></div><h1 id="section-0">具身智能研究日报｜2026-12-24</h1>
+<p>北京时间检索截止 2026-12-24 13:10:57，覆盖 2026-12-23 22:43:30 至 2026-12-24 13:10:57。窗口内未核实到值得单列的新论文、版本或代码更新。以下五项均为近七天首次收录，日期按北京时间，实验数字来自作者报告。</p>
+<h2 id="section-1">今日最值得看</h2>
+<ul>
+<li><strong>Raiden</strong> 用相同初始条件配对真机和仿真试验，能直接检验仿真筛选策略是否可靠。代码、示范和策略均有公开入口。</li>
+<li><strong>BARK</strong> 在冻结四足行走策略后加一个恢复模块，五种起始姿态下，真机起身并恢复行走从 6/25 提高到 20/25。</li>
+<li><strong>DexDual</strong> 把双手分工和每根手指的接触时机分开建模，真机叠杯成功 25/30，玩具装盒仍只有 16/30。</li>
+</ul>
+<h2 id="section-2">近期补充</h2>
+<h3 id="section-3">1. Raiden 2.0｜双臂操作、仿真评测</h3>
+<p>丰田研究院。2026-12-22 首投 arXiv，同日提交 <a href="https://github.com/TRI-ML/raiden/commit/a505e953c1cc7cf6d2ef57257ffa7336832aa48d" target="_blank" rel="noopener noreferrer">Raiden 2.0</a> 和 <a href="https://github.com/TRI-ML/raiden-sim/commit/6196eee4a3785b0558bfb7f44d7bf4eea0b4b306" target="_blank" rel="noopener noreferrer">仿真首版</a>。</p>
+<p>双 YAM 工作站与数字孪生共用控制器、逆运动学和策略服务。作者在九项任务上评测五套系统，将 3,150 次真机试验按相同初态在仿真中重跑。按任务计算的仿真与真机表现平均相关系数，分布内为 0.82，分布外为 0.86。</p>
+<p><strong>判断</strong>　适合先用仿真筛选候选策略，单项任务的绝对成功率仍需真机校准。纯仿真无需机械臂，公开集合列有 1,800 条示范、评测轨迹、仿真资产和多任务模型，权重未试载。</p>
+<p><a href="https://arxiv.org/abs/2612.36361" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://raiden.tri.global/" target="_blank" rel="noopener noreferrer">项目</a> · <a href="https://github.com/TRI-ML/raiden" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/TRI-ML/raiden-sim" target="_blank" rel="noopener noreferrer">仿真库</a> · <a href="https://huggingface.co/collections/TRI-ML/raiden" target="_blank" rel="noopener noreferrer">数据与模型</a></p>
+<h3 id="section-4">2. BARK｜四足运控、残差策略</h3>
+<p>路易斯维尔大学。2026-12-22 首投 arXiv。</p>
+<p>行走策略只用关节编码器测得的位置历史，通过两个教师模型蒸馏出接触、姿态和地形信息。冻结基础策略后，门控残差模块负责跌倒恢复。作者在 12 自由度 TinyDog 的树莓派 Zero 2 W 上直接部署，未做真机微调。</p>
+<p><strong>判断</strong>　值得借鉴的是单独训练恢复动作，便于检查它是否干扰正常步态。上述真机对照每组仅 25 次，跨平台表现及代码、权重、数据未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.37229" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://youtu.be/tfHVCugHdEg" target="_blank" rel="noopener noreferrer">作者演示</a></p>
+<h3 id="section-5">3. DexDual｜双手协调、接触建模</h3>
+<p>Linkerbot EvoLabs、东南大学、北京航空航天大学。2026-12-22 首投 arXiv。</p>
+<p>模型把双手协作模式编码到动作序列中，再用预测的逐指接触概率调整流匹配损失和各关节的去噪进度。论文表 IV 中，π₀.₅ 在玩具装盒和叠杯真机测试中分别成功 5/30、8/30，DexDual 分别为 16/30、25/30。</p>
+<p><strong>判断</strong>　复现时可先只改损失权重，再测异步去噪的额外贡献。论文另有 DexJoCo 仿真，真机手型、代码、权重及自采数据未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.36161" target="_blank" rel="noopener noreferrer">论文</a></p>
+<h3 id="section-6">4. Scaling Reinforcement Learning in World Models｜世界模型、PPO</h3>
+<p>字节跳动 Seed、南京大学。2026-12-22 首投 arXiv，<a href="https://arxiv.org/abs/2612.35592v2" target="_blank" rel="noopener noreferrer">v2</a> 于 2026-12-23 18:12 提交，早于本次窗口，改动内容未核实。</p>
+<p>作者用人类第一视角视频、UMI 记录和机器人轨迹训练多视角世界模型，在模型内并行采样，由视觉语言模型打分，用 PPO 优化操作策略。训练扩至 1,024 个任务、16,384 个初始场景后，在 228 个未见真机任务上（每策略每任务 5 次），成功率从强化学习前的 41.58% 升至 70.70%。</p>
+<p><strong>判断</strong>　这个差值包含引入强化学习的收益，不能全部归因于扩大任务数。代码、权重、训练数据和硬件需求未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.35592" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://mbrl-scaling.org/" target="_blank" rel="noopener noreferrer">项目</a></p>
+<h3 id="section-7">5. FOVI-Dex｜灵巧抓取、仿真到真机</h3>
+<p>NVIDIA。2026-12-22 首投 arXiv。</p>
+<p>策略主动选择注视区域，仿真器集中渲染局部细节，训练机械臂和灵巧手从杂物中抓取指定目标。与均匀分辨率基线相比，作者报告可并行的环境数增至 6 倍，训练吞吐量增至 4.4 倍。</p>
+<p><strong>判断</strong>　视觉仿真受算力限制时值得对照测试。项目页列出 Rizon–Sharpa 平台，每模型评测 2,000 次仿真和 50 次经复核的真机试验，各取一个检查点。Dex 工作流、SO-101 示例和共享视觉权重标为待发布，训练数据未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.35975" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://fovi-dex.github.io/" target="_blank" rel="noopener noreferrer">项目</a></p>
+<h2 id="section-8">阅读建议与检索缺口</h2>
+<ul>
+<li><strong>建议</strong>　先读 Raiden。选一个双臂任务，按初始物体位置分组，检查仿真排名第一的策略在哪些位置会输给第二名，再优先安排这些位置的真机测试。</li>
+<li><strong>缺口</strong>　<a href="https://arxiv.org/list/cs.RO/recent" target="_blank" rel="noopener noreferrer">arXiv 机器人学列表</a>最新可见公告为 2026-12-23。已检索公开微信公众号文章，未找到可同时核实账号、日期和原论文关联的新文。GitHub 仅查公开记录，未运行仓库代码。</li>
+</ul></article></main>
+<footer><span>具身研究日报 · 运控 / 强化学习 / 双臂操作</span><span>AI 辅助整理，结论请以原论文为准 · 计划每日 13:00 更新（北京时间）</span></footer></div></body></html>
