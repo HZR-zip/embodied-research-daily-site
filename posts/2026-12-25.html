@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身智能研究日报｜2026-12-25 · 具身研究日报</title><meta name="description" content="关注运动控制、强化学习与双臂机器人操作，每日精选论文、开源项目和研究解读。">
+<link rel="canonical" href="https://hzr-zip.github.io/embodied-research-daily-site/posts/2026-12-25.html"><link rel="stylesheet" href="../style.css"><link rel="alternate" type="application/rss+xml" title="具身研究日报" href="../feed.xml"><script src="../app.js" defer></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true">↗</span>具身研究日报</a><nav aria-label="主导航"><a href="../index.html#archive">历史日报</a><a href="../feed.xml">RSS</a><a href="https://github.com/HZR-zip/embodied-research-daily-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header>
+<main class="reading-layout"><aside class="toc"><a class="back" href="../index.html">← 返回日报首页</a><strong>本期导读</strong><a href="#section-1">今日最值得看</a><a href="#section-2">近期补充</a><a href="#section-8">阅读建议与检索缺口</a></aside><article class="article"><div class="eyebrow">RESEARCH BRIEF / 2026-12-25</div><div class="reading-tools"><span>运控 · 强化学习 · 双臂操作</span><a href="../reports/2026-12-25.md" download>下载 Markdown ↓</a></div><h1 id="section-0">具身智能研究日报｜2026-12-25</h1>
+<p>北京时间检索截止 2026-12-25 13:04:19，覆盖 2026-12-24 13:10:57 至 2026-12-25 13:04:19。窗口内未核实到值得单列的实质更新。以下五项均为近七天首次收录，按北京时间标注 arXiv 首投和代码日期。实验结果均由作者报告。</p>
+<h2 id="section-1">今日最值得看</h2>
+<ul>
+<li><strong>Ego2Dex</strong> 用第一视角人手示范预训练，双臂平台五项任务平均成功率从 18% 升至 45%，但拧瓶盖仍落后于 π₀.₅。</li>
+<li><strong>地形感知全身 MPC</strong> 同时优化落脚点、接触力和全身运动。Go2 真机原地跳跃全部成功，跨越托盘则有 8 次失败。</li>
+<li><strong>MimicNow</strong> 用世界模型快速找出难学动作，单卡训练 15 分钟后在仿真动作库中零失败。真机只验证了部分动作。</li>
+</ul>
+<h2 id="section-2">近期补充</h2>
+<h3 id="section-3">1. Ego2Dex｜双臂协调、模仿学习</h3>
+<p>复旦大学、Robbyant、上海创智学院。2026-12-23 首投，2026-12-24 11:42 首次提交训练和评测代码，17:41 仅更新论文链接与引用。</p>
+<p>作者把人手姿态和不同机器人手的关节配置映射到共享空间，再联合预测未来视觉特征、手腕运动和手指动作。双 UR7e 配 Sharpa Wave W01 灵巧手和 D435 相机，每项用 150 条示范，混合训练 3 万步，每项真机测试 20 次。</p>
+<p><strong>判断</strong>　适合研究人手示范能否改善双手分工，精细旋拧需单独评测。仓库提供仿真基准数据下载说明，训练与推理需支持原生 BF16 的 NVIDIA GPU。作者明确权重尚未公开，真机数据未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.39252" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://robbyant-research.github.io/Ego2Dex/" target="_blank" rel="noopener noreferrer">项目</a> · <a href="https://github.com/robbyant-research/Ego2Dex" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/robbyant-research/Ego2Dex/commit/81580585c31363630807a059d321eab61a04060a" target="_blank" rel="noopener noreferrer">首次代码提交</a></p>
+<h3 id="section-4">2. 地形感知全身 MPC｜四足运控、轨迹优化</h3>
+<p>帕特雷大学。2026-12-23 首投，同日发布 SSQP v0.3。</p>
+<p>控制器从在线高程图提取接触平面和落脚区域，消去浮动基座加速度变量，同时保留基座与关节的惯性耦合及力矩约束。Go2 真机分 10 组完成 100/100 次原地跳跃，每次求解均低于 12 毫秒。操作员引导跨越 15 厘米托盘成功 22/30，求解超时比例低于 1%。</p>
+<p><strong>判断</strong>　适合研究实时求解与落脚误差的关系，仅看超时率解释不了跨越失败。另有仿真测试，求解器和示例已公开，无需策略权重，完整真机日志未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.38079" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://lar.upatras.gr/ssqp/" target="_blank" rel="noopener noreferrer">项目</a> · <a href="https://github.com/upatras-lar/ssqp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/upatras-lar/ssqp/releases/tag/v0.3" target="_blank" rel="noopener noreferrer">v0.3</a></p>
+<h3 id="section-5">3. MimicNow｜运动模仿、世界模型</h3>
+<p>加州大学伯克利分校、芝加哥大学。2026-12-24 首投。</p>
+<p>世界模型先筛出容易失败的片段，再用物理仿真修正采样优先级。为减少自接触附近的预测误差，训练时对身体部件过度接近施加惩罚。单张 RTX 5090 独立训练 10 次，每次 15 分钟，均通过 BONES-SEED 全部 129,514 段仿真测试。</p>
+<p><strong>判断</strong>　值得复用的是难例筛选方法。作者在宇树 G1 上零样本演示了助跑翻转等动作，未核实真机总体成功率。论文附训练配置和数据入口，项目页代码按钮未指向仓库，权重未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.39768" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://mimicnow.github.io/" target="_blank" rel="noopener noreferrer">项目</a> · <a href="https://huggingface.co/datasets/bones-studio/seed" target="_blank" rel="noopener noreferrer">动作数据</a></p>
+<h3 id="section-6">4. ReTone｜人形运控、阻抗自适应</h3>
+<p>香港科技大学（广州）、纽约大学。2026-12-23 首投。</p>
+<p>冻结动作跟踪器后，先根据动量残差决定关节需要多大刚度和阻尼，再由循环网络补偿硬件变化。BodyShift 的 MuJoCo 仿真中，五个跟踪器各测 15,238 个场景，原始增益、调优固定增益和 ReTone 平均成功率分别为 56.9%、71.2% 和 79.6%。</p>
+<p><strong>判断</strong>　负载和延迟同时变化时，值得与动作残差策略对照。G1 和智元 X2 Ultra 有真机测试，其中驱动器衰弱由软件模拟。代码标为待发布，权重和数据未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.38709" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://sorenshi.github.io/retone-project-page/" target="_blank" rel="noopener noreferrer">项目</a></p>
+<h3 id="section-7">5. TacSpace｜触觉融合、接触丰富操作</h3>
+<p>清华大学、上海交通大学、Xspark AI、南洋理工大学。2026-12-24 首投。</p>
+<p>策略用正运动学补全被遮挡的手部表面，在同一坐标系中对齐 RGB-D 点云和指尖三轴触觉，再把局部接触信息送入动作生成器。六项任务各采集 80 条示范，联合训练一个策略，在标准场景每项真机测试 30 次，平均成功率 77.8%。</p>
+<p><strong>判断</strong>　擦板、倒茶等任务可用来比较局部触觉与全局融合的差异。双臂协作效果、具体手型、仿真结果、代码、权重及数据开放情况未核实。</p>
+<p><a href="https://arxiv.org/abs/2612.39639" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://tacspace2026.github.io/" target="_blank" rel="noopener noreferrer">项目</a></p>
+<h2 id="section-8">阅读建议与检索缺口</h2>
+<ul>
+<li><strong>建议</strong>　先读 Ego2Dex 表 4。对照拧瓶盖与蔬菜放置的任务进度和最终成功率，判断预训练改善了哪些步骤，哪些接触动作仍需专门采集示范。</li>
+<li><strong>缺口</strong>　<a href="https://arxiv.org/list/cs.RO/recent" target="_blank" rel="noopener noreferrer">arXiv 机器人学列表</a>最新可见公告为 2026-12-24。公开微信公众号检索未找到能同时核实账号、日期和原论文关联的新文。GitHub 仅核查公开记录，未运行仓库代码或试载权重。</li>
+</ul></article></main>
+<footer><span>具身研究日报 · 运控 / 强化学习 / 双臂操作</span><span>AI 辅助整理，结论请以原论文为准 · 计划每日 13:00 更新（北京时间）</span></footer></div></body></html>
